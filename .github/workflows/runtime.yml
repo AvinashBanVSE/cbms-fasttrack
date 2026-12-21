@@ -1,0 +1,36 @@
+name: Foundation runtime
+on:
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'tools/**'
+      - '.github/workflows/runtime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
+        with:
+          php-version: "8.4"
+          extensions: pcov, pdo_pgsql, mbstring, xml, curl, zip
+          coverage: pcov
+          tools: composer:v2
+      - name: Ensure local PostgreSQL 17 binaries
+        run: |
+          if [ ! -x /usr/lib/postgresql/17/bin/postgres ]; then
+            sudo apt-get update
+            sudo apt-get install -y postgresql-17
+          fi
+      - name: Install locked dependencies and run the isolated database probe
+        run: bash tools/setup.sh
+      - name: Verify repeatability and tracked files
+        run: |
+          bash tools/check.sh
+          git diff --exit-code
