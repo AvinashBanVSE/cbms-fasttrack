@@ -5,6 +5,15 @@
             <directory>tests</directory>
         </testsuite>
     </testsuites>
+    <source>
+        <include>
+            <directory suffix=".php">app</directory>
+            <directory suffix=".php">bootstrap</directory>
+            <directory suffix=".php">config</directory>
+            <directory suffix=".php">routes</directory>
+        </include>
+        <exclude><directory>bootstrap/cache</directory></exclude>
+    </source>
     <php>
         <env name="APP_ENV" value="testing"/>
         <env name="APP_KEY" value="base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="/>
