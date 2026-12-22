@@ -25,3 +25,7 @@ Proceed in Backend dependency order through GF-10 and 11A–11C. Qualify the lic
 ## Cloud verification on 2026-12-22 — blocked
 
 Fresh session at bff42dd0e28db87f4d98de2210d91680a0f64f38 had no prebuilt image. Local Docker build succeeded. Composer could not authenticate to github.com for dragonmantank/cron-expression even with the platform CA supplied to Composer, Git and SSL. No HTTP status was reported. Do not treat partial vendor output as ready. Keep repository restrictions and TLS enabled. Resolve approved package access and repeat setup and check in a fresh session before accepting the runtime.
+
+## Quality increment Cloud/CI boundary
+
+Cloud has an established locked-dist denial: the doctrine/inflector dist request returned HTTP 403 from `api.github.com` without credentials. Cloud must not retry that download or use a workaround. Locked dependency installation, syntax lint, Pint, PHPStan, PHPUnit, and PCOV coverage are therefore executed by the read-only-permission GitHub Actions workflow when approved package access is available there.
