@@ -1,6 +1,6 @@
 # G0 reconciliation record
 
-This record is intentionally limited to evidence reconciliation. It does not declare G0 passed, grant Stage 01 authorization, or authorize application implementation.
+This record reconciles current evidence. It does not declare G0 passed or treat the existing bootstrap PRs as full Foundation acceptance.
 
 ## Repository evidence
 
@@ -10,31 +10,32 @@ This record is intentionally limited to evidence reconciliation. It does not dec
 - Dedicated branch: `feature/gf01a-g0-reconciliation`.
 - Working tree was clean before and after branch creation.
 - The previous `feature/gf01a-quality` branch was not modified.
+- Shell/PHP syntax checks passed. Composer-backed checks were not repeated because the Cloud package denial had already been established.
 
 ## Existing GF-01A evidence
 
-`GF-01A.md` records merged PR #6 and PR #7 Actions evidence, including the locked dependency install, isolated PostgreSQL probe, CLI/API tests, Pint, PHPStan, and PCOV report. That is implementation/CI evidence for the bootstrap only; it is not G0 approval or Stage 01 authorization.
+`GF-01A.md` records merged PR #6 and PR #7 Actions evidence, including locked dependency installation, the isolated PostgreSQL probe, CLI/API tests, Pint, PHPStan, and PCOV. This verifies the current bootstrap and its CI checks only; it is not G0 acceptance or full Foundation acceptance.
 
-## Pinned roadmap and status register
+## G0 and owner authorization
 
-`FOUNDATION.md` pins the approved index, Master decisions, and Greenfield Development Roadmap at commit `383ea46f0686cc061fe94d5527caf75783dbdfe6` in the separate `AvinashBanVSE/cbms` repository. This task did not clone, modify, or add that repository. Cloud read-only retrieval of the pinned roadmap and index was unavailable (HTTP/network status `000` from `raw.githubusercontent.com` in this session). No status register is present in `cbms-fasttrack`, and no local source evidence supplied an explicit G0 pass or Stage 01 authorization.
+The pinned Greenfield Roadmap requires G0 readiness before Stage 01 execution. The status register in the original repository reports G0 as OPEN and lists unresolved baseline, requirements-traceability, runtime/template, and installation-readiness evidence.
 
-Finding: G0 remains unresolved and Stage 01 remains unauthorized. No application implementation follows from this branch.
+The Owner has explicitly authorized resuming development in this conversation. That authorization is recorded here; it is not evidence that the G0 exit criteria have passed. The applicable approval does not waive the prerequisite gate. No new application implementation was made on this reconciliation branch.
 
-## Composer Cloud access reconciliation
+The approved index, Master decisions, Roadmap, and status register are pinned in `FOUNDATION.md` to the read-only `AvinashBanVSE/cbms` repository at commit `383ea46f0686cc061fe94d5527caf75783dbdfe6`. This task did not clone, modify, or add that repository as a remote. Retrieval from the Cloud runtime failed (network/status `000`); management's authorized GitHub connector can read the pinned references. No status register is present in `cbms-fasttrack`.
 
-The previously established locked `doctrine/inflector` dist denial remains HTTP 403 from `api.github.com` without credentials. This task did not retry the package download, use a source fallback, weaken TLS, alter network policy, or change repository approvals.
+## Composer Cloud access
 
-The approved Cloud environment has the Debian runtime image and platform CA, but its normal authenticated GitHub path is not usable: `gh auth status` reports the injected GitHub token as invalid, and no Composer global auth file was present. The required owner/admin action is to provision or refresh a narrowly scoped, repository-approved Cloud GitHub credential/package-access path for Composer's `api.github.com` dist requests, and confirm the Cloud egress/TLS policy permits that host. The owner must also provide or authorize access to the pinned read-only roadmap/status register. No token belongs in this repository or this record.
+The previously established locked `doctrine/inflector` package request was denied with HTTP 403 from `api.github.com` without usable credentials. This task did not retry the denied download, use a source fallback, weaken TLS, alter network policy, or change repository approvals.
 
-## Luna 5.6
+In the Cloud runtime, `gh auth status` reported the injected GitHub credential as invalid and no Composer global auth file was present. Thus the normal authenticated package path is not working in that runtime. The specific next technical action is to restore the approved Cloud GitHub authentication/package access through the platform's normal connection/configuration flow, then verify the credential status and package-host access without placing credentials in this repository. This record does not assert that network policy itself is the cause; the 403 reason was not disclosed.
 
-No Luna 5.6 artifact, register, or executable reference is present in this repository or exposed by the approved Cloud runtime metadata. This record does not claim Luna 5.6 was reused; management should bind that named reference to an approved, inspectable location before relying on it.
+## Model selection
 
-## Open controls
+The active Goal UI displayed `GPT-5.6 Luna Light` during this run. No model change was made.
 
-- G0 pass evidence: unresolved.
-- Explicit Stage 01 authorization: absent.
-- Pinned roadmap/status-register retrieval: blocked in Cloud.
-- Authenticated Composer package path: blocked by invalid Cloud GitHub credential / policy state.
-- Owner/admin action: restore the approved authenticated package path and provide authorized read-only G0/status evidence; then management must record the G0 decision and Stage 01 authorization explicitly.
+## Remaining evidence
+
+- G0 remains OPEN until the pinned readiness criteria are traced to actual evidence and accepted.
+- Cloud package authentication remains unusable in the observed runtime.
+- The existing bootstrap CI is green, but it does not close G0 or all GF-01 obligations.
