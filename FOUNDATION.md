@@ -21,3 +21,7 @@ Start with one developer from current main on a dedicated branch. Build the Lara
 | Review | Bind applicable requirements to implementation and test evidence. Record missing checks, exact tested commit and results. Management reviews and merges. |
 
 Proceed in Backend dependency order through GF-10 and 11A–11C. Qualify the licensed client template at Client entry after independent Backend acceptance. Track implementation evidence separately from design approval.
+
+## Cloud verification on 2026-12-22 — blocked
+
+Fresh session at bff42dd0e28db87f4d98de2210d91680a0f64f38 had no prebuilt image. Local Docker build succeeded. Composer could not authenticate to github.com for dragonmantank/cron-expression even with the platform CA supplied to Composer, Git and SSL. No HTTP status was reported. Do not treat partial vendor output as ready. Keep repository restrictions and TLS enabled. Resolve approved package access and repeat setup and check in a fresh session before accepting the runtime.
