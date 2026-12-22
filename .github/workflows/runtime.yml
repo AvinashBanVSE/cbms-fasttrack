@@ -38,6 +38,7 @@ jobs:
         run: |
           bash tools/check.sh
           cd backend
+          cp .env.example .env.testing
           php artisan foundation:status --no-ansi
-          php artisan test --no-ansi
+          php artisan test --no-ansi --fail-on-warning --display-warnings
           git diff --exit-code
