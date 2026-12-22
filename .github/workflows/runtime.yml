@@ -37,4 +37,7 @@ jobs:
       - name: Verify repeatability and tracked files
         run: |
           bash tools/check.sh
+          cd backend
+          php artisan foundation:status --no-ansi
+          php artisan test --no-ansi
           git diff --exit-code
