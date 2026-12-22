@@ -11,7 +11,7 @@ echo 'Laravel Pint'
 backend/vendor/bin/pint --test
 
 echo 'PHPStan'
-backend/vendor/bin/phpstan analyse backend/app backend/bootstrap backend/config backend/routes backend/tests --no-progress
+backend/vendor/bin/phpstan analyse backend/app backend/bootstrap backend/config backend/routes backend/tests --level=5 --autoload-file=backend/vendor/autoload.php --no-progress
 
 echo 'PHPUnit with PCOV application coverage'
 mkdir -p backend/storage/framework/coverage
